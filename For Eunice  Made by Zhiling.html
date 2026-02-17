@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>倒计时页面</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #f7f0e8;
+      color: #333;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    #countdown {
+      font-size: 2em;
+      margin-top: 20px;
+      letter-spacing: 2px;
+    }
+    #message {
+      display: none;
+      font-size: 1.2em;
+      margin-top: 30px;
+      line-height: 1.8;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>倒计时</h1>
+  <div id="countdown">加载中...</div>
+
+  <div id="message">
+    谢谢你一直耐心教我穿搭。以前的我完全不会穿搭，不敢出门，每次一出门就总觉得会被别人笑，所以我才会不敢出门。但是自从你教我之后，我慢慢学会了如何搭配衣服，出门的时候也不会感到尴尬，也不会再担心别人会笑我。虽然我真的很感谢你教我，但是我希望你以后不要总是下意识否定我，不要否定我喜欢的事情。我本身就很自卑，我很害怕表达自己喜欢的东西和内心的想法，因为我怕被别人否定或者嘲笑。  
+
+    还有一件事情我想跟你讲：上次在车上我说你去澳洲 daddy mummy 很开心，可能我的表达有些不准确，怕你会误会。其实他们都很需要你，而我跟你不一样。我对越亲近的人越难直接表达爱意。之前 daddy 做手术的时候，我虽然心里很担心，但是我不敢直接去关心他，我觉得那样很肉麻，很难开口。但是你可以，你能在他们需要的时候给予他们关心，这也是我做不到的。所以对他们来说，你真的很重要。
+  </div>
+
+  <script>
+    // 设置倒计时目标时间（澳洲悉尼时间 2026-02-23 12:00 AM）
+    const targetDate = new Date("2026-02-23T00:00:00+11:00"); // AEDT UTC+11
+
+    const countdownEl = document.getElementById('countdown');
+    const messageEl = document.getElementById('message');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        // 倒计时结束
+        countdownEl.style.display = 'none';
+        messageEl.style.display = 'block';
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      countdownEl.textContent = `${days}天 ${hours}小时 ${minutes}分钟 ${seconds}秒`;
+    }
+
+    updateCountdown(); // 页面加载时立即显示
+    const timer = setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
